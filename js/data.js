@@ -1164,6 +1164,7 @@ const TRIKOMIK = {
     },
     {
       slug: "wave-bag",
+      soldOut: true,
       name: "תיק Wave",
       shortName: "Wave",
       category: "bags",

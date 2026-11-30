@@ -329,7 +329,7 @@
         <span class="card-body">
           <span class="card-cat">${p.category === "workshops" ? "סדנאות סריגה" : p.category === "birth" ? "מארז לידה" : p.category === "gifts" ? "מארזי מתנה" : p.category === "extras" ? "סלסלאות נוי ומוצרים משלימים" : "תיק סרוג"}</span>
           <span class="card-name">${p.name}</span>
-          ${p.category === "bags" ? `<strong class="stock-status" data-stock-slug="${p.slug}" hidden></strong>` : ""}
+          ${p.category === "bags" ? `<strong class="stock-status" ${p.soldOut ? "" : `data-stock-slug="${p.slug}" hidden`}>${p.soldOut ? "SOLD OUT" : ""}</strong>` : ""}
           <span class="card-more">לפרטים ←</span>
         </span>
       </a>
@@ -347,11 +347,11 @@
     const idx = TRIKOMIK.products.indexOf(p);
     const prev = TRIKOMIK.products[(idx - 1 + TRIKOMIK.products.length) % TRIKOMIK.products.length];
     const next = TRIKOMIK.products[(idx + 1) % TRIKOMIK.products.length];
-    const couponEligible = p.category !== "workshops" && !p.comingSoon && p.price > 0 && !(p.originalPrice > p.price);
+    const couponEligible = !p.soldOut && p.category !== "workshops" && !p.comingSoon && p.price > 0 && !(p.originalPrice > p.price);
     const pieceNote = p.category === "birth" ? p.note : p.note?.replace(/עלות משלוח לפי אזור החלוקה\.?/g, "").trim();
     const birth = p.category === "birth";
-    const directCheckout = p.checkoutAvailable !== false && !p.comingSoon && p.price > 0 && (p.category === "bags" || birth);
-    const orderDetails = !p.comingSoon && !["birth", "workshops"].includes(p.category) && p.price > 0;
+    const directCheckout = !p.soldOut && p.checkoutAvailable !== false && !p.comingSoon && p.price > 0 && (p.category === "bags" || birth);
+    const orderDetails = !p.soldOut && !p.comingSoon && !["birth", "workshops"].includes(p.category) && p.price > 0;
 
     document.title = `${p.name} — TrikoMik`;
     const app = $("#app");
@@ -386,7 +386,7 @@
           ${shareButton(p)}
           <p class="piece-price">${p.comingSoon ? "בקרוב" : p.originalPrice ? `<del aria-label="מחיר מקורי">${fmt(p.originalPrice)}</del> <span aria-label="מחיר מבצע">${fmt(p.price)}</span>` : fmt(p.price)}</p>
           <p class="piece-made">${p.category === "workshops" ? "זמן לעצמך, ליווי אישי ויצירה בידיים" : "כל פריט נסרג בעבודת יד באהבה והקפדה על הפרטים הקטנים"}</p>
-          ${directCheckout ? `
+          ${p.soldOut ? '<p class="stock-status" role="status">SOLD OUT</p>' : directCheckout ? `
             <p class="stock-status" data-stock-slug="${p.slug}" role="status" hidden></p>
             ${birth ? `<button type="button" class="btn btn-primary btn-block" id="piece-checkout" data-purchase-slug="${p.slug}">לבחירת איסוף או משלוח</button>` :
             `<a class="btn btn-primary btn-block" id="piece-checkout" data-purchase-slug="${p.slug}" href="${checkoutBase}${p.slug}">להזמנה ותשלום מאובטח</a>`}
@@ -620,7 +620,7 @@
       <div class="piece-shipping-content">
           <p>משלוח באשדוד ללא תשלום או איסוף עצמי באשדוד ללא תשלום בתיאום מראש.</p>
           <p>משלוח אקספרס של דואר ישראל ליישובים שברשימה. עד 1 ק״ג כולל אריזה ב־67 ש״ח, ומעל 1 ק״ג ועד 2 ק״ג ב־73 ש״ח.</p>
-          ${!p.comingSoon && p.price > 0 ? `
+          ${!p.soldOut && !p.comingSoon && p.price > 0 ? `
             <form id="product-delivery-form" action="/order/" ${p.category === "bags" ? `data-purchase-slug="${p.slug}"` : ""}>
               <input type="hidden" name="product" value="${p.slug}">
               <input type="hidden" name="coupon">

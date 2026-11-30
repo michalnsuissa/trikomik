@@ -43,7 +43,10 @@ if (form) {
   const query = new URLSearchParams(location.search);
   const product = TRIKOMIK.products.find(item => item.slug === query.get("product"));
   const productName = document.querySelector("#order-product");
-  if (!product || product.comingSoon || ["birth", "workshops"].includes(product.category) || !(product.price > 0)) {
+  if (product?.soldOut) {
+    productName.textContent = `${product.name} · SOLD OUT`;
+    document.querySelector("#order-back").href = `/products/${product.slug}/`;
+  } else if (!product || product.comingSoon || ["birth", "workshops"].includes(product.category) || !(product.price > 0)) {
     productName.textContent = "בחרו מוצר בחנות כדי להמשיך להזמנה.";
   } else {
     const now = Date.now();
