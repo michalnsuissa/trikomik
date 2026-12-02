@@ -329,7 +329,7 @@
         <span class="card-body">
           <span class="card-cat">${p.category === "workshops" ? "סדנאות סריגה" : p.category === "birth" ? "מארז לידה" : p.category === "gifts" ? "מארזי מתנה" : p.category === "extras" ? "סלסלאות נוי ומוצרים משלימים" : "תיק סרוג"}</span>
           <span class="card-name">${p.name}</span>
-          ${p.category === "bags" ? `<strong class="stock-status" ${p.soldOut ? "" : `data-stock-slug="${p.slug}" hidden`}>${p.soldOut ? "SOLD OUT" : ""}</strong>` : ""}
+          ${p.category === "bags" || p.soldOut ? `<strong class="stock-status" ${p.soldOut ? "" : `data-stock-slug="${p.slug}" hidden`}>${p.soldOut ? "SOLD OUT" : ""}</strong>` : ""}
           <span class="card-more">לפרטים ←</span>
         </span>
       </a>
@@ -418,7 +418,7 @@
                  </dl>`
               : ""
           }
-          ${birth ? birthExtras(p, directCheckout) : ""}
+          ${birth && !p.soldOut ? birthExtras(p, directCheckout) : ""}
           <a class="btn btn-outline btn-block piece-whatsapp" id="piece-order" href="${waLink(waMsg(p))}" target="_blank" rel="noopener">${ICONS.whatsapp} רוצים לדבר איתי?</a>
           <div class="piece-social">
             <a href="${B.instagram}" target="_blank" rel="noopener">${ICONS.instagram}</a>
@@ -479,7 +479,7 @@
       });
     }
 
-    if (birth) {
+    if (birth && !p.soldOut) {
       const extras = $(".birth-extras", app);
       const locality = $("#birth-delivery-locality", app);
       checkoutLink?.addEventListener("click", () => locality.focus());

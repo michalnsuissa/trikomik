@@ -831,6 +831,8 @@ const TRIKOMIK = {
 
     {
       slug: "bunny",
+      soldOut: true,
+      checkoutAvailable: false,
       name: "Bunny – מארז לידה בעבודת יד",
       shortName: "Bunny",
       category: "birth",
