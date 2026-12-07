@@ -5,6 +5,7 @@
   const fmt = (n) => new Intl.NumberFormat("he-IL").format(n) + " ₪";
   const waMsg = (p) =>
     `שלום מיכל! אני מתעניינ/ת ב${p.name} מהאתר של TrikoMik 💜`;
+  const restockMessage = (p) => p.soldOut && p.restockSoon ? `<p class="piece-note">יחזור בקרוב!</p><a class="btn btn-outline btn-block" href="${waLink(`שלום מיכל! אני רוצה להזמין את מארז ${p.shortName} כשיחזור למלאי. אשמח לפרטים.`)}" target="_blank" rel="noopener">רוצה להזמין כבר עכשיו? שלחי לי הודעה</a>` : "";
   const couponCode = "TRIKO20";
   const couponStarts = Date.parse("2026-11-25T00:00:00+02:00");
   const couponEnds = Date.parse("2026-12-01T00:00:00+02:00");
@@ -391,6 +392,7 @@
             ${birth ? `<button type="button" class="btn btn-primary btn-block" id="piece-checkout" data-purchase-slug="${p.slug}">לבחירת איסוף או משלוח</button>` :
             `<a class="btn btn-primary btn-block" id="piece-checkout" data-purchase-slug="${p.slug}" href="${checkoutBase}${p.slug}">להזמנה ותשלום מאובטח</a>`}
           ` : orderDetails ? `<a class="btn btn-primary btn-block" id="piece-checkout" href="/order/?product=${p.slug}">לפרטי ההזמנה</a>` : ""}
+          ${restockMessage(p)}
           ${couponEligible ? couponOptions() : ""}
           ${p.slug === "beginner-crochet-workshop" ? TRIKOMIK.workshopCancellation : ""}
           <a class="btn btn-outline btn-block" href="tel:${B.phone}">${ICONS.phone} לשיחה: ${B.phoneDisplay}</a>
@@ -769,5 +771,6 @@
   navigate();
   enhanceContent();
 })();
+
 
 

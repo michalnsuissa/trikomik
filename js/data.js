@@ -807,6 +807,7 @@ const TRIKOMIK = {
 },
     {
       slug: "monkey",
+      restockSoon: true,
       soldOut: true,
       checkoutAvailable: false,
       name: "Monkey – מארז לידה בעבודת יד",
@@ -833,6 +834,7 @@ const TRIKOMIK = {
 
     {
       slug: "bunny",
+      restockSoon: true,
       soldOut: true,
       checkoutAvailable: false,
       name: "Bunny – מארז לידה בעבודת יד",
@@ -1305,5 +1307,6 @@ const TRIKOMIK = {
 
 /* fix real slugs where I renamed */
 TRIKOMIK.products.forEach((p) => { if (p.slugReal) p.slug = p.slugReal; delete p.slugReal; });
+
 
 
