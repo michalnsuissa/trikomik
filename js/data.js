@@ -82,6 +82,44 @@ const TRIKOMIK = {
 
   products: [
 {
+  "slug": "iris-bag",
+  "name": "IRIS — תיק יד סרוג בעבודת יד",
+  "shortName": "IRIS",
+  "category": "bags",
+  "price": 350,
+  "images": [
+    "img/iris-bag-original.jpeg"
+  ],
+  "color": "#89c8d8",
+  "description": [
+    "תיק סרוג בעבודת יד בשני צבעים, תכלת־טורקיז וסגול־לילך, עם בסיס קשיח וידיות עץ מיוחדות בגוון חום. שילוב של צבעים רכים וטקסטורה עשירה, להוספת נגיעה מיוחדת למראה יומיומי או ליציאה."
+  ],
+  "details": [
+    "סרוג בעבודת יד",
+    "בסיס קשיח",
+    "ידיות עץ מיוחדות בגוון חום"
+  ],
+  "specs": [
+    {
+      "label": "רוחב",
+      "value": "29 ס״מ"
+    },
+    {
+      "label": "גובה ללא ידיות",
+      "value": "17 ס״מ"
+    },
+    {
+      "label": "משקל",
+      "value": "496 גרם"
+    },
+    {
+      "label": "ארץ ייצור",
+      "value": "ישראל"
+    }
+  ],
+  "note": "המחיר אינו כולל משלוח. איסוף עצמי באשדוד בתיאום מראש או משלוח לפי היעד."
+},
+{
   "slug": "moon-hug",
   "name": "Moon Hug — מארז לידה חיבוק ירח",
   "shortName": "Moon Hug",
@@ -1307,6 +1345,7 @@ const TRIKOMIK = {
 
 /* fix real slugs where I renamed */
 TRIKOMIK.products.forEach((p) => { if (p.slugReal) p.slug = p.slugReal; delete p.slugReal; });
+
 
 
 
