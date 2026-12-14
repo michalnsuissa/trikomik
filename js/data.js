@@ -83,8 +83,8 @@ const TRIKOMIK = {
   products: [
 {
   "slug": "iris-bag",
-  "name": "IRIS — תיק יד סרוג בעבודת יד",
-  "shortName": "IRIS",
+  "name": "ALMA — תיק יד סרוג בעבודת יד",
+  "shortName": "ALMA",
   "category": "bags",
   "price": 350,
   "images": [
