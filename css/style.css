@@ -1,3 +1,4 @@
+@import url("https://fonts.googleapis.com/css2?family=Assistant:wght@400;500;600;700;800&display=swap");
 /* TrikoMik — עיצוב ראשי */
 :root {
   --bg: #faf5ee;
@@ -601,3 +602,86 @@ nav.top-nav a:hover::after, nav.top-nav a.active::after { width: 100%; }
 .product-share-button:disabled { opacity: .65; cursor: wait; }
 .product-share-status { font-size: .85rem; color: var(--purple-deep); }
 .piece-info > .product-share { margin-block: .75rem; }
+
+/* Approved TrikoMik palette — December 2026. */
+:root{
+ --bg-main:#FAF8F5;--bg-workshops:#EFEAF2;--text-primary:#1E1E1E;--text-secondary:#5A555C;
+ --accent-lilac:#A692B8;--accent-plum:#5D4766;--divider:#E2DCE6;
+ --font-heading:"Frank Ruhl Libre",serif;
+}
+body{
+ --bg:var(--bg-main);--bg-soft:var(--bg-workshops);--card:#fff;
+ --ink:var(--text-primary);--ink-soft:var(--text-secondary);
+ --purple:var(--accent-plum);--purple-deep:var(--accent-plum);--lavender:var(--accent-lilac);
+ --gold:var(--accent-plum);--radius:12px;--shadow:0 8px 24px -16px rgba(30,30,30,.15);
+ --font-display:var(--font-heading);--font-body:"Assistant",sans-serif;
+ background:var(--bg-main);font-size:18px;
+}
+body::before{display:none}
+body .site-header{background:rgba(250,248,245,.97);border-color:var(--divider);box-shadow:none}
+body :is(h1,h2,h3,.hero-title,.hero-title-accent,.piece-info h1,.piece-price,.piece-sub,.shop-intro h2){font-family:var(--font-heading);color:var(--text-primary);font-weight:700}
+body :is(p,input,textarea,select,button){font-family:var(--font-body)}
+body .hero-title{line-height:1.12;letter-spacing:-.025em}
+body .hero-text{color:var(--text-secondary)}
+body .btn{border-radius:10px;box-shadow:none;min-height:48px;transition:background-color .25s,color .25s,border-color .25s}
+body .btn-primary{background:var(--text-primary);color:white;border-color:var(--text-primary)}
+body .btn-primary:hover{background:#363236;border-color:#363236;transform:none}
+body :is(.btn-ghost,.btn-outline){border:1px solid var(--divider);background:white;color:var(--accent-plum)}
+body :is(.btn-ghost,.btn-outline):hover{background:var(--bg-workshops);border-color:var(--accent-lilac)}
+body :is(.hero-carousel,.hero-slide,.hero-slide img,.piece-main,.about-card,.policy-block,.review-form,.review-form input,.review-form textarea){border-radius:12px;box-shadow:none}
+body .hero-carousel{border-color:rgba(30,30,30,.08);background:#fff}
+body .hero-slide-name{background:rgba(250,248,245,.96);color:var(--text-primary);font-family:var(--font-body)}
+body .hero-carousel-controls{color:var(--text-secondary)}
+body .hero-carousel-controls button{background:white;color:var(--accent-plum);border-color:var(--divider);border-radius:8px}
+body :is(.about-card,.policy-block,.review-form){border-color:var(--divider);background:#fff}
+body .about-social a{border-radius:8px;background:var(--bg-workshops);color:var(--accent-plum)}
+body .shop-category-tiles a{border-radius:12px;border:1px solid rgba(30,30,30,.08);box-shadow:none;background:#fff;transition:border-color .25s}
+body .shop-category-tiles a:hover{transform:none;border-color:var(--accent-lilac)}
+body .shop-category-tiles img{border-radius:12px 12px 0 0;transition:transform .6s ease}
+body .shop-category-tiles a:hover img{transform:scale(1.03)}
+body .shop-category-tiles a:last-child{background:var(--bg-workshops)}
+body .shop-category-tiles a:last-child small{color:var(--accent-plum)}
+body :is(.shop-category-tiles small,.shop-intro>span){color:var(--accent-plum);letter-spacing:0}
+body .card{border-radius:12px;background:#fff;border:1px solid rgba(30,30,30,.08);box-shadow:none;animation:none}
+body .card:hover{transform:none;box-shadow:none;border-color:var(--accent-lilac)}
+body .card-media{background:#fff}
+body .card-media img{object-fit:contain;background:#fff;transition:transform .65s ease}
+body .card:hover .card-media img{transform:scale(1.03)}
+body .card-price{border-radius:8px;background:var(--text-primary);color:white;font-size:16px}
+body .card-cat{background:var(--bg-workshops);color:var(--accent-plum);padding:3px 9px;border-radius:6px;letter-spacing:0}
+body .card-name{font-size:20px;line-height:1.4;margin:8px 0 4px}
+body .card-more{display:inline-flex;align-self:center;border-radius:8px;background:var(--text-primary);color:white;padding:7px 20px;margin-top:8px;font-size:16px;opacity:1}
+body .chip{border-radius:8px;border-color:var(--divider);color:var(--text-secondary);background:white;min-height:44px}
+body .chip.active{background:var(--text-primary);border-color:var(--text-primary);color:white}
+body :is(.shop-navigation,.shop-subnav,.site-footer,.piece-specs div){border-color:var(--divider)}
+body .piece-specs div{border-bottom-style:solid}
+body .shop-dropdown{border-color:var(--divider);border-radius:0 0 12px 12px}
+body .contact{background:var(--bg-workshops);color:var(--text-primary);border:1px solid var(--divider);border-radius:12px;box-shadow:none}
+body .contact .btn-primary{background:var(--text-primary);color:#fff}
+body .contact .btn-outline{background:#fff;color:var(--accent-plum);border-color:var(--accent-lilac)}
+body .reviews-section{border-color:var(--divider);background:transparent}
+body .reviews-eyebrow{color:var(--accent-plum)}
+body :is(a,button,summary,input,textarea,select):focus-visible{outline:3px solid var(--accent-plum);outline-offset:4px}
+.workshops-section{background:#EFEAF2;padding:64px 0;margin:68px 0;border-block:1px solid #E2DCE6;scroll-margin-top:155px}
+.workshop-inner{display:grid;grid-template-columns:1fr 1fr;gap:64px;align-items:center}
+.workshop-copy h2{font-family:"Frank Ruhl Libre",serif;font-size:clamp(34px,4vw,52px);line-height:1.15;margin:18px 0;color:#1E1E1E}
+.workshop-copy p{font-size:20px;line-height:1.7;color:#5A555C;max-width:440px}
+.workshop-copy ul{padding-inline-start:20px;margin:18px 0 26px;color:#5A555C;font-size:18px}
+.workshop-copy li{padding:4px 0}
+.workshop-badge{display:inline-flex;background:#e2d8e9;color:#5D4766;font-size:16px;font-weight:700;border-radius:6px;padding:5px 13px}
+body .workshop-cta,.workshop-cta{background:#9B82AB;color:#fff;font-size:20px;font-weight:700;border-radius:10px;min-height:50px;border-color:transparent;box-shadow:none}
+body .workshop-cta:hover,.workshop-cta:hover{background:#5D4766;color:white;transform:none}
+.workshop-copy small{display:block;margin-top:12px;color:#5A555C;font-size:16px}
+.workshop-picture{display:block;overflow:hidden;border-radius:12px;background:#fff;border:1px solid rgba(30,30,30,.08)}
+.workshop-picture img{width:100%;max-height:500px;object-fit:contain}
+@media(max-width:650px){
+ body{font-size:17px}
+ .workshops-section{padding:36px 0;margin:38px 0}
+ .workshop-inner{grid-template-columns:1fr;gap:26px}
+ .workshop-picture{grid-row:1}
+ .workshop-picture img{max-height:320px}
+ .workshop-copy p{font-size:18px}
+ body .card-name{font-size:18px}
+ body .hero{padding-top:28px}
+}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}

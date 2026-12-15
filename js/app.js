@@ -198,6 +198,8 @@
         ${currentCategory ? "" : "</details>"}
       </section>
 
+      ${currentCategory ? "" : `<section class="workshops-section" id="workshops-section"><div class="container workshop-inner"><div class="workshop-copy"><span class="workshop-badge">סדנאות סריגה</span><h2>זמן לעצמך,<br>יצירה בידיים</h2><p>זה הרבה יותר מסריגה… זו הפסקה מהשגרה, אווירה ביתית, ויצירה שממלאת את הלב.</p><ul><li>ליווי אישי וסבלני</li><li>תיק, תחתית לסיר או סלסלה</li><li>חוויה מרגיעה ויצירה בידיים</li></ul><a class="btn workshop-cta" href="/products/beginner-crochet-workshop/">לפרטים ולשריון מקום בסדנה</a><small>פרסום המועדים בקרוב</small></div><a href="/products/beginner-crochet-workshop/" class="workshop-picture"><img loading="lazy" src="/img/beginner-workshop-updated.png" alt="סדנאות הסריגה של TrikoMik"></a></div></section>`}
+
       <section class="policy container" id="policy">
         <div class="policy-grid">
           <div class="policy-block">
